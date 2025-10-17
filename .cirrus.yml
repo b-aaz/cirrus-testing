@@ -7,11 +7,13 @@ common: &COMMON
       image: freebsd-14-3-release-amd64-ufs
 
 task:
+    name: "FreeBSD binaries"
     alias: bins
     <<: *COMMON
 
     run_script:
       - |
+       rm -rf ./* ./.*
        mkdir FreeBSD
        echo "____FREEBSD_BINS____" > ./FreeBSD/bin
 
@@ -19,11 +21,13 @@ task:
       path: "./**/*"
       
 task:
+    name: "FreeBSD sets"
     alias: sets
     <<: *COMMON
 
     run_script:
       - |
+       rm -rf ./* ./.*
        mkdir FreeBSD
        echo "____FREEBSD_SETS____" > ./FreeBSD/set
 
@@ -31,11 +35,13 @@ task:
       path: "./**/*"
 
 task:
+    name: "Dragonfly binaries"
     alias: bins
     <<: *COMMON
 
     run_script:
       - |
+       rm -rf ./* ./.*
        mkdir Dragonfly
        echo "____DRAGONFLY_BINS____" > ./Dragonfly/bin
 
@@ -43,11 +49,13 @@ task:
       path: "./**/*"
       
 task:
+    name: "Dragonfly sets"
     alias: sets
     <<: *COMMON
 
     run_script:
       - |
+       rm -rf ./* ./.*
        mkdir Dragonfly
        echo "____DRAGONFLY_SETS____" > ./Dragonfly/set
 
