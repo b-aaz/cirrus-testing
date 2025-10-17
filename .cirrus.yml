@@ -13,7 +13,7 @@ task:
 
     run_script:
       - |
-       rm -rf ./* ./.*
+       rm -rf ./* ./.* || echo $?
        mkdir FreeBSD
        echo "____FREEBSD_BINS____" > ./FreeBSD/bin
 
@@ -27,7 +27,7 @@ task:
 
     run_script:
       - |
-       rm -rf ./* ./.*
+       rm -rf ./* ./.* || echo $?
        mkdir FreeBSD
        echo "____FREEBSD_SETS____" > ./FreeBSD/set
 
@@ -41,7 +41,7 @@ task:
 
     run_script:
       - |
-       rm -rf ./* ./.*
+       rm -rf ./* ./.* || echo $?
        mkdir Dragonfly
        echo "____DRAGONFLY_BINS____" > ./Dragonfly/bin
 
@@ -55,7 +55,7 @@ task:
 
     run_script:
       - |
-       rm -rf ./* ./.*
+       rm -rf ./* ./.* || echo $?
        mkdir Dragonfly
        echo "____DRAGONFLY_SETS____" > ./Dragonfly/set
 
