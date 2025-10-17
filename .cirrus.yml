@@ -1,0 +1,55 @@
+
+common: &COMMON
+    timeout_in: 90m
+    freebsd_instance:
+      cpu: 1
+      memory: 100M
+      image: freebsd-14-3-release-amd64-ufs
+
+task:
+    alias: bins
+    <<: *COMMON
+
+    run_script:
+      - |
+       mkdir FreeBSD
+       echo "____FREEBSD_BINS____" > ./FreeBSD/bin
+
+    bins_artifacts:
+      path: "./**/*"
+      
+task:
+    alias: sets
+    <<: *COMMON
+
+    run_script:
+      - |
+       mkdir FreeBSD
+       echo "____FREEBSD_SETS____" > ./FreeBSD/set
+
+    sets_artifacts:
+      path: "./**/*"
+
+task:
+    alias: bins
+    <<: *COMMON
+
+    run_script:
+      - |
+       mkdir Dragonfly
+       echo "____DRAGONFLY_BINS____" > ./Dragonfly/bin
+
+    bins_artifacts:
+      path: "./**/*"
+      
+task:
+    alias: sets
+    <<: *COMMON
+
+    run_script:
+      - |
+       mkdir Dragonfly
+       echo "____DRAGONFLY_SETS____" > ./Dragonfly/set
+
+    sets_artifacts:
+      path: "./**/*"
